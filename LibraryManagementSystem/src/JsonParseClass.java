@@ -38,6 +38,7 @@ public class JsonParseClass {
                 int availableCopies = Integer.valueOf(currentJson.get("availableCopies").toString());
 
                 Book book = new Book(id,title, author, availableCopies);
+
                 arrayOfBooks.add(book);
                 //arrayOfBooks[counter++]  = book;
             }

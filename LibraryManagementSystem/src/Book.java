@@ -38,6 +38,6 @@ public class Book {
     }
 
     public String toString(){
-        return "title: " + title +  " id: " + id + " author: " + author + " availableCopies: " + availableCopies;
+        return "id: " + id +  " title: " + title + " author: " + author + " availableCopies: " + availableCopies;
     }
 }

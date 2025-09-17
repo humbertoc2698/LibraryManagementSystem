@@ -17,6 +17,7 @@ public class Controller {
                 case 0:
                     menu.showMessage("Bye!");
                     return;
+
                 case 1:
                     handleListBooks();
                     System.out.println();
@@ -33,6 +34,7 @@ public class Controller {
 
                 case 6:
                     handleReturnBook();
+                    break;
 
                 case 7:
                     handleAddBook();

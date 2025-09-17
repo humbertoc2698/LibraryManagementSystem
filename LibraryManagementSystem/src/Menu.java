@@ -24,7 +24,7 @@ public class Menu {
         while (true) {
             System.out.println("Choose an Option: ");
             try {
-                int choice = Integer.valueOf(scanner.nextLine());
+                int choice = Integer.parseInt(scanner.nextLine());
                 if (choice >= MIN_OPTION && choice <= MAX_OPTION) {
                     return choice;
                 } else {
@@ -41,7 +41,11 @@ public class Menu {
             System.out.println("What is the ID?");
             try {
                 int id = Integer.valueOf(scanner.nextLine());
-                return id;
+                if(id > 0){
+                    return id;
+                } else {
+                    System.out.println("Thats not a valid ID");
+                }
             } catch (Exception e) {
                 System.out.println("Thats not a valid ID");
             }
@@ -50,23 +54,37 @@ public class Menu {
 
     public String askTitle(){
         System.out.println("Whats is the title?:");
-        String title = scanner.nextLine();
+        String title = scanner.nextLine().trim();
         return title;
     }
 
     public String askAuthor(){
         System.out.println("What is the authors name?:");
-        String author = scanner.nextLine();
+        String author = scanner.nextLine().trim();
         return author;
     }
 
-    public int askCopies(){
-        System.out.println("How many copies are you adding?:");
-        int copies = Integer.valueOf(scanner.nextLine());
-        return copies;
+    public int askCopies() {
+        while (true) {
+            System.out.println("How many copies are you adding?:");
+            try {
+                int copies = Integer.valueOf(scanner.nextLine());
+                if (copies >= 0) {
+                    return copies;
+                } else {
+                    System.out.println("Thats not a valid number of copies");
+                }
+            } catch (Exception e) {
+                System.out.println("Thats not a valud number of copies");
+            }
+        }
     }
 
     public void showBooks(List<Book> books){
+        if(  books == null ||  books.isEmpty() ){
+            System.out.println("The List is Empty");
+            return;
+        }
         for(Book book : books){
             System.out.println(book);
         }
@@ -78,5 +96,13 @@ public class Menu {
 
     public void showError(String message){
         System.out.println("Error: " + message);
+    }
+
+    public int askFilter(String choice){
+        int choiceFiltered = Integer.valueOf(choice.trim());
+        if (choiceFiltered >= 0){
+            return choiceFiltered;
+        }
+        return choiceFiltered;
     }
 }
